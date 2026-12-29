@@ -35,6 +35,14 @@ jobs:
             --docs-dir examples/heavy-fleet-ttf \
             --target-phase 07-MVP
 
+      - name: Resolve every showcase's mvp/requirements.txt
+        run: |
+          set -e
+          for f in examples/*/mvp/requirements.txt; do
+            echo "== $f"
+            pip install --dry-run --quiet -r "$f"
+          done
+
       - name: Install MVP runtime deps
         run: pip install -r examples/heavy-fleet-ttf/mvp/requirements.txt
 
